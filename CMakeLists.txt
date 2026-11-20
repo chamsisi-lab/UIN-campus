@@ -1,12 +1,13 @@
 cmake_minimum_required(VERSION 3.25)
+
 project(UIN-campus VERSION 0.1.0 LANGUAGES CXX)
+
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-# ------------------------------------------------------------
+
 # Options communes
-# ------------------------------------------------------------
 add_library(uincampus_options INTERFACE)
 
 target_compile_options(uincampus_options INTERFACE
@@ -15,13 +16,12 @@ target_compile_options(uincampus_options INTERFACE
     -Wpedantic
 )
 
-# ------------------------------------------------------------
 # Bibliothèque métier
-# ------------------------------------------------------------
 add_library(uincampus_core
     src/version.cpp
-   src/regles.cpp
-   src/saisie.cpp
+    src/regles.cpp
+    src/saisie.cpp
+    src/carnet.cpp
 )
 
 target_include_directories(uincampus_core PUBLIC
@@ -35,12 +35,19 @@ target_compile_definitions(uincampus_core PRIVATE
 target_link_libraries(uincampus_core PRIVATE
     uincampus_options
 )
-# ------------------------------------------------------------
-# Application
-# ------------------------------------------------------------
+
+# Application TP3
 add_executable(uin-campus app/main.cpp)
 
 target_link_libraries(uin-campus PRIVATE
+    uincampus_core
+    uincampus_options
+)
+
+# Application TP4
+add_executable(carnet-notes app/carnet_main.cpp)
+
+target_link_libraries(carnet-notes PRIVATE
     uincampus_core
     uincampus_options
 )

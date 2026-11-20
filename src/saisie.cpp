@@ -66,4 +66,49 @@ double lireNote(int numeroEtudiant)
     }
 }
 
+
+int lireEntier(std::string_view message, int minimum, int maximum)
+{
+    int valeur{};
+
+    while (true) {
+        std::cout << message;
+
+        if (std::cin >> valeur && valeur >= minimum && valeur <= maximum) {
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return valeur;
+        }
+
+        std::cout << "Valeur incorrecte. Reessayez.\n";
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
 }
+double lireNote(std::string_view message)
+{
+    std::string texte;
+
+    while (true) {
+        std::cout << message;
+        std::getline(std::cin, texte);
+
+        for (char& caractere : texte) {
+            if (caractere == ',') {
+                caractere = '.';
+            }
+        }
+    
+
+        std::istringstream saisie(texte);
+        double note{};
+        char reste{};
+
+        if (saisie >> note && !(saisie >> reste) && uin::estNoteValide(note)) {
+            return note;
+        }
+
+        std::cout << "Note incorrecte. Entrez une note entre 0 et 20.\n";
+    }
+}
+}// namespace uin
+
