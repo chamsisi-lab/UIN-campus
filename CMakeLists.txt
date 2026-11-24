@@ -20,6 +20,7 @@ target_compile_options(uincampus_options INTERFACE
 add_library(uincampus_core
     src/version.cpp
     src/regles.cpp
+    src/calculs.cpp
     src/saisie.cpp
     src/carnet.cpp
 )

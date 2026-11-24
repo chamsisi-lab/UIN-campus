@@ -11,3 +11,6 @@ compile_commands.json
 
 # Configuration personnelle de VS Code
 .vscode/
+test-modules/programme
+test-modules/gcm.cache/
+
