@@ -23,6 +23,7 @@ add_library(uincampus_core
     src/calculs.cpp
     src/saisie.cpp
     src/carnet.cpp
+    src/carte_campus.cpp
 )
 
 target_include_directories(uincampus_core PUBLIC
@@ -52,3 +53,6 @@ target_link_libraries(carnet-notes PRIVATE
     uincampus_core
     uincampus_options
 )
+add_executable(carte-campus app/carte_campus_main.cpp)
+target_link_libraries(carte-campus PRIVATE uincampus_core uincampus_options)
+
